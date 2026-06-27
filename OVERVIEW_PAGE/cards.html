@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stacked Badges</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+
+  .badge-stack {
+    position: relative;
+    width: 420px; /* Adjusted width to accommodate additional badges */
+    height: 500px;
+    perspective: 1000px;
+  }
+
+  .badge {
+    position: absolute;
+    width: calc(100% - 40px); /* Adjusted width to accommodate text */
+    height: 100%;
+    transition: transform 0.5s ease, z-index 0.1s ease;
+    cursor: pointer;
+    background-color: white;
+    background-size: cover;
+    background-position: center;
+    border: 1px solid #CCCCCC;
+    border-radius: 8px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    padding-left: 20px; /* Added padding for the text */
+  }
+
+  .badge .text {
+    font-size: 1.2rem;
+    display: none;
+    transition: opacity 0.5s ease; /* Added transition for opacity */
+    opacity: 0;
+    text-align: left; /* Adjusted text alignment */
+    margin-left: 20px; /* Added margin for spacing between the card and text */
+  }
+
+  .badge.active .text {
+    display: block;
+    opacity: 1;
+  }
+
+  .badge:nth-child(1) { z-index: 4; right: 0; }
+  .badge:nth-child(2) { z-index: 3; right: 30px; }
+  .badge:nth-child(3) { z-index: 2; right: 60px; }
+  .badge:nth-child(4) { z-index: 1; right: 90px; } /* Adjusted positions for new badges */
+
+  .ovsec3 h1 {
+    transition: opacity 0.5s ease; /* Added transition for opacity */
+    opacity: 1; /* Set initial opacity to 1 */
+  }
+
+  .badge:hover {
+    transform: translateX(-25px);
+  }
+  .badge.active {
+    transform: translateX(-420px);
+  }
+
+</style>
+</head>
+<body>
+
+<div class="ovsec3">
+  <h1>The card Text Comes Here</h1>
+  <div class="badge-stack">
+    <div class="badge" >
+      <div class="text">The type we are most familiar with! Frantic pursuit of success at the expense of health and personal life.</div>
+    </div>
+    <div class="badge" >
+      <div class="text">Doing too little can tire you out as well. Feeling underappreciated and bored due to lack of learning opportunities or growth.</div>
+    </div>
+    <div class="badge" >
+      <div class="text">When you don’t have enough direction. Feeling helpless due to lack of structure or support in the workplace.</div>
+    </div>
+    <div class="badge" >
+      <div class="text">More or less a chronic feeling. Chronic physical and mental fatigue, potentially leading to depression and suicidal thoughts. Seeking help is crucial at this stage.</div>
+    </div> <!-- Additional badge -->
+  </div>
+</div>
+
+<script>
+  const badges = document.querySelectorAll('.badge');
+  const h1 = document.querySelector('.ovsec3 h1');
+
+  badges.forEach((badge, index) => {
+    badge.addEventListener('click', () => {
+      const isActive = badge.classList.contains('active');
+      badges.forEach(b => {
+        b.classList.remove('active');
+      });
+      if (!isActive) {
+        badge.classList.add('active');
+        h1.style.opacity = 0;
+      } else {
+        h1.style.opacity = 1;
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
