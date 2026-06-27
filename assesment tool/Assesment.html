@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <meta charset="utf-8"/>
+    <title>Burnout Assessment</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="mainbody">
+    <div class="maincontent">
+    <h1>Burnout Risk Assesment</h1>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam, pariatur vitae adipisci autem aperiam dolore ipsum dignissimos eveniet sit amet fugiat cum nesciunt eaque veniam rerum aliquam! Dignissimos, obcaecati voluptatem!</p>
+    <button onclick="popUP()">Take Test</button>
+</div>
+    <img src="images/assement.jpg" alt="">
+</div>
+    <div id="popup">
+    <div class="qsntimg">
+    <div class="assessmentContainer">
+        <div class="close-icon" onclick="closePopup()">X</div>
+    <h1>Burnout Assessment</h1>
+    <form id="assessmentForm">
+        <div class="qsntimg">
+        <div class="question" id="question1">
+            <h2>Question 1:</h2>
+            <p>Do you find it tough to get going in the morning?</p>
+            
+            <div class="options">
+                <label><input type="radio" name="q1" value="A">  Yes, every day</label>
+                <label><input type="radio" name="q1" value="B">  Occasionally</label>
+                <label><input type="radio" name="q1" value="C">  Rarely</label>
+                <label><input type="radio" name="q1" value="D">  Never</label>
+            </div>
+            
+       
+            <button type="button" onclick="nextQuestion(2)">Next</button>
+            
+        </div>
+      
+
+        <div class="question" id="question2" style="display: none;">
+            <h2>Question 2:</h2>
+            <p>Ever catch yourself being a bit snappy with colleagues?</p>
+            <div class="options">
+                <label><input type="radio" name="q2" value="A">  Yes, often</label>
+                <label><input type="radio" name="q2" value="B">  Sometimes</label>
+                <label><input type="radio" name="q2" value="C">  Rarely</label>
+                <label><input type="radio" name="q2" value="D">  Never</label>
+            </div>
+            <div class="buttons">
+            <button type="button" onclick="nextQuestion(3)">Next</button>
+            <button type="button" class="back-button" style="display: inline-block;" onclick="previousQuestion()">Back</button>
+        </div>
+            
+        </div>
+
+        <div class="question" id="question3" style="display: none;">
+            <h2>Question 3:</h2>
+            <p>Do you lack the energy to be consistently productive?</p>
+            <div class="options">
+                <label><input type="radio" name="q3" value="A">  Yes, most of the time</label>
+                <label><input type="radio" name="q3" value="B">  Occasionally</label>
+                <label><input type="radio" name="q3" value="C">  Rarely</label>
+                <label><input type="radio" name="q3" value="D">  Never</label>
+            </div>
+            <div class="buttons">
+            <button type="button" onclick="nextQuestion(4)">Next</button>
+            <button type="button" class="back-button" style="display: inline-block;" onclick="previousQuestion()">Back</button>
+            </div>
+        </div>
+
+        <div class="question" id="question4" style="display: none;">
+            <h2>Question 4:</h2>
+            <p>Do you find it hard to concentrate?</p>
+            <div class="options">
+                <label><input type="radio" name="q4" value="A">  Yes, all the time</label>
+                <label><input type="radio" name="q4" value="B">  Often</label>
+                <label><input type="radio" name="q4" value="C">  Occasionally</label>
+                <label><input type="radio" name="q4" value="D">  Rarely</label>
+            </div>
+            <div class="buttons">
+            <button type="button" onclick="nextQuestion(5)">Next</button>
+            <button type="button" class="back-button" style="display: inline-block;" onclick="previousQuestion()">Back</button>
+            </div>
+        </div>
+
+        <div class="question" id="question5" style="display: none;">
+            <h2>Question 5:</h2>
+            <p>Do you lack satisfaction from your achievements?</p>
+            <div class="options">
+                <label><input type="radio" name="q5" value="A">  Yes, most of the time</label>
+                <label><input type="radio" name="q5" value="B">  Sometimes</label>
+                <label><input type="radio" name="q5" value="C">  Rarely</label>
+                <label><input type="radio" name="q5" value="D">  Never</label>
+            </div>
+            <div class="buttons">
+            <button type="button" onclick="nextQuestion(6)">Next</button>
+            <button type="button" class="back-button" style="display: inline-block;" onclick="previousQuestion()">Back</button>
+            </div>
+        </div>
+
+        <div class="question" id="question6" style="display: none;">
+            <h2>Question 6:</h2>
+            <p>Do you feel disillusioned about your job?</p>
+            <div class="options">
+                <label><input type="radio" name="q6" value="A">  Yes, completely</label>
+                <label><input type="radio" name="q6" value="B">  To some extent</label>
+                <label><input type="radio" name="q6" value="C">  Not really</label>
+                <label><input type="radio" name="q6" value="D">  Not at all</label>
+            </div>
+            <div class="buttons">
+            <button type="button" onclick="nextQuestion(7)">Next</button>
+            <button type="button" class="back-button" style="display: inline-block;" onclick="previousQuestion()">Back</button>
+            </div>
+        </div>
+
+        <div class="question" id="question7" style="display: none;">
+            <h2>Question 7:</h2>
+            <p>Are you using food, drugs or alcohol to feel better or to not feel anything?</p>
+            <div class="options">
+                <label><input type="radio" name="q7" value="A"> A. Yes, regularly</label>
+                <label><input type="radio" name="q7" value="B"> B. Sometimes</label>
+                <label><input type="radio" name="q7" value="C"> C. Rarely</label>
+                <label><input type="radio" name="q7" value="D"> D. Never</label>
+            </div>
+            <div class="buttons">
+            <button type="button" onclick="nextQuestion(8)">Next</button>
+            <button type="button" class="back-button" style="display: inline-block;" onclick="previousQuestion()">Back</button>
+            </div>
+
+        </div>
+
+        <div class="question" id="question8" style="display: none;">
+            <h2>Question 8:</h2>
+            <p>Have your sleep habits changed?</p>
+            <div class="options">
+                <label><input type="radio" name="q8" value="A"> A. Yes, significantly</label>
+                <label><input type="radio" name="q8" value="B"> B. Somewhat</label>
+                <label><input type="radio" name="q8" value="C"> C. Slightly</label>
+                <label><input type="radio" name="q8" value="D"> D. Not at all</label>
+            </div>
+            <div class="buttons">
+            <button type="button" onclick="nextQuestion(9)">Next</button>
+            <button type="button" class="back-button" style="display: inline-block;" onclick="previousQuestion()">Back</button>
+            </div>
+        </div>
+
+        <div class="question" id="question9" style="display: none;">
+            <h2>Question 9:</h2>
+            <p>Are you troubled by unexplained headaches, stomach or bowel problems, or other physical complaints?</p>
+            <div class="options">
+                <label><input type="radio" name="q9" value="A"> A. Yes, frequently</label>
+                <label><input type="radio" name="q9" value="B"> B. Sometimes</label>
+                <label><input type="radio" name="q9" value="C"> C. Rarely</label>
+                <label><input type="radio" name="q9" value="D"> D. Never</label>
+            </div>
+            <div class="buttons">
+            <button type="button" onclick="calculateScore()">Submit</button>
+            <button type="button" class="back-button" style="display: inline-block;" onclick="previousQuestion()">Back</button>
+            </div>
+           
+        </div>
+    
+    </form>
+    <img class="assesimage" src="images/rs_1.jpg" alt="">
+</div>
+    <div id="result">
+        <div>
+        <h2>Your Burnout Risk:</h2>
+        <p id="score"></p>
+        <button class ="redo-button" type="button" onclick="redoAssessment()">Redo Assessment</button>
+        </div>
+        <div id="chartContainer">
+            <div class="chartinfo">
+        <h2>Your Burnout Risk:</h2>
+        <p id="score"></p>
+    </div>
+       
+        <canvas id="myChart"></canvas>
+        </div>
+
+    
+    </div>
+
+       
+    </div>
+</div>
+
+</div>
+
+
+    <style>
+        .redo-button{
+            display: block;
+            padding: 10px 20px;
+            margin-top: 25px;
+            background-color:#7096cf;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+
+        }
+
+        .redo-button:hover{
+            background-color:#1e2f47;
+
+        }
+        .close-icon {
+            display: flex;
+           font-size: 2rem;
+            cursor: pointer;
+            color: #7096cf;
+            z-index: 1000; /* Ensure the close icon is above other content */
+            justify-content: right;
+        }
+        .mainbody{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding:100px;
+            background-color: #ffffff;
+        }
+        .mainbody img {
+            width:500px;
+            height: auto;
+            margin-right: 50px;;
+        }
+        .maincontent{
+            margin: 0 200px;
+        }
+        #popup {
+            display: none;
+        }
+        #chartContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+#myChart {
+    max-width: 400px;
+    max-height: 400px;
+}
+
+.chartinfo {
+    display: none;
+    flex-direction: column;
+    justify-content: left;
+ 
+}
+
+       
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .qsntimg {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .qsntimg img{
+            width: 500px;
+            height:auto;
+        }
+
+        h1 {
+            padding:0;
+            margin:0;
+            color: #7096cf;
+        }
+
+        .assessmentContainer {
+            background-color:#ffffff;
+            padding: 50px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 1000px;
+        }
+
+        .question {
+            margin-bottom: 20px;
+            color:#7096cf;
+            transition: opacity 0.5s ease-in-out; /* Transition opacity over 0.5 seconds */
+           
+        }
+
+
+.question.fade-out {
+    opacity: 0;
+}
+        .question h2 {
+            margin: 0;
+            padding: 0;
+            font-size: 1rem;
+
+        }
+
+        .question p {
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+    
+ .buttons{
+    display: flex;
+   justify-content: left;
+   gap:20px;
+ }
+ button {
+            display: block;
+            padding: 10px 20px;
+            margin-top: 25px;
+            background-color:#7096cf;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+ button:hover {
+            background-color: #264b83;
+        }
+
+#result {
+            display: none;
+            text-align: center;
+            justify-content: space-evenly;
+            
+        }
+#result p{
+    font-size: 5rem;
+    padding: 0;
+    margin:0;
+}
+#score {
+            font-weight: bold;
+            color:#2b2b2b;
+            font-size: 20px;
+            margin-bottom: 20px;
+            
+        }
+ 
+
+ #result button {
+            background-color:#7096cf;
+        }
+
+#result button:hover {
+            background-color: #264b83;
+        }
+
+ .options label {
+            display: block;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 16px;
+            width: 300px;
+            cursor: pointer;
+            border: #7096cf;
+            border-style: solid;
+            background-color: #fff;
+            color: #7096cf;
+        
+           
+        
+        }
+
+.options label:hover {
+    background-color: #264b83; /* Change to your desired hover color */
+    color: #fff;
+}
+.options label.selected {
+    background-color: rgb(48, 71, 121); /* Background color when selected */
+    color: #ffff;
+}
+.options label input[type="radio"] {
+    display: none;
+}
+    </style>
+    <script>
+        function popUP() {
+            const popup = document.getElementById('popup');
+            popup.style.display = 'block';
+            const mainbody = document.querySelector('.mainbody');
+            mainbody.style.display = 'none';
+
+        }
+function closePopup() {
+            const popup = document.getElementById('popup');
+            popup.style.display = 'none';
+            const mainbody = document.querySelector('.mainbody');
+            mainbody.style.display = 'flex'; // Set display back to flex
+        }
+let currentQuestion = 1;
+
+function nextQuestion(next) {
+    const currentQuestionElement = document.getElementById('question' + currentQuestion);
+    const nextQuestionElement = document.getElementById('question' + next);
+    
+    // Set opacity of current question to trigger fade-out effect
+    currentQuestionElement.style.opacity = '0';
+
+    // After a short delay, hide the current question and display the next question
+    setTimeout(() => {
+        currentQuestionElement.style.display = 'none';
+        nextQuestionElement.style.display = 'block';
+        
+        // Set opacity of next question to 0 to trigger fade-in effect
+        nextQuestionElement.style.opacity = '0';
+
+        // Gradually increase opacity to 1 for fade-in effect
+        let opacity = 0;
+        const fadeInInterval = setInterval(() => {
+            opacity += 0.1; // Adjust the increment value for desired fade-in speed
+            nextQuestionElement.style.opacity = opacity.toString();
+            if (opacity >= 1) {
+                clearInterval(fadeInInterval);
+            }
+        }, 30); // Adjust the interval (milliseconds) for smoother animation
+        
+        currentQuestion = next; // Update current question
+    }, 400); // Adjust the delay (milliseconds) to match your transition duration
+}
+function previousQuestion() {
+    const previous = currentQuestion - 1;
+    const currentQuestionElement = document.getElementById('question' + currentQuestion);
+    const previousQuestionElement = document.getElementById('question' + previous);
+
+    // Set opacity of current question to trigger fade-out effect
+    currentQuestionElement.style.opacity = '0';
+
+    // After a short delay, hide the current question and display the previous question
+    setTimeout(() => {
+        currentQuestionElement.style.display = 'none';
+        previousQuestionElement.style.display = 'block';
+        
+        // Set opacity of previous question to 0 to trigger fade-in effect
+        previousQuestionElement.style.opacity = '0';
+
+        // Gradually increase opacity to 1 for fade-in effect
+        let opacity = 0;
+        const fadeInInterval = setInterval(() => {
+            opacity += 0.1; // Adjust the increment value for desired fade-in speed
+            previousQuestionElement.style.opacity = opacity.toString();
+            if (opacity >= 1) {
+                clearInterval(fadeInInterval);
+            }
+        }, 30); // Adjust the interval (milliseconds) for smoother animation
+        
+        currentQuestion = previous; // Update current question
+    }, 400); // Adjust the delay (milliseconds) to match your transition duration
+}
+
+
+        function calculateScore() {
+            const answers = document.querySelectorAll('input[type="radio"]:checked');
+            let totalScore = 0;
+
+            // Loop through each selected answer and calculate score
+            answers.forEach(answer => {
+                totalScore += getScore(answer.value);
+            });
+
+            // Calculate percentage
+            const percentage = (totalScore / (answers.length * 4)) * 100;
+
+            // Display result
+            document.getElementById('score').innerText = percentage.toFixed(2) + "%";
+            document.getElementById('result').style.display = 'block';
+            document.getElementById('question' + currentQuestion).style.display = 'none';
+            
+           
+            document.querySelector('.qsntimg img').style.display = 'none';
+
+            renderPieChart(percentage);
+
+        }
+        function renderPieChart(percentage) {
+    const ctx = document.getElementById('myChart').getContext('2d');
+    const data = {
+        labels: ['Burnout Risk', 'Remaining'],
+        datasets: [{
+            data: [percentage, 100 - percentage],
+             backgroundColor: ['#7096cf', '#f0f0f0']
+        }]
+    };
+    const options = {
+        responsive: true,
+        
+    };
+    new Chart(ctx, {
+        type: 'pie',
+        data: data,
+        options: options
+    });
+
+    
+}
+        function redoAssessment() {
+            // Reset form and hide result
+            document.getElementById('assessmentForm').reset();
+            document.getElementById('result').style.display = 'none';
+            // Show the first question again
+            currentQuestion = 1;
+            // Hide all questions except the first one
+            for (let i = 2; i <= 9; i++) {
+                document.getElementById('question' + i).style.display = 'none';
+            }
+            document.getElementById('question1').style.display = 'block';
+  document.getElementById('question1').style.opacity = '1';
+
+            document.querySelector('.qsntimg img').style.display = 'block';
+const mainbody = document.querySelector('.mainbody');
+            mainbody.style.display = 'none';
+ const popup = document.getElementById('popup');
+            popup.style.display = 'block';
+        }
+        function getScore(answer) {
+            switch (answer) {
+                case "A":
+                    return 4;
+                case "B":
+                    return 3;
+                case "C":
+                    return 2;
+                case "D":
+                    return 1;
+                default:
+                    return 0;
+            }
+        }
+        const radioInputs = document.querySelectorAll('input[type="radio"]');
+
+// Add event listener to each radio input
+radioInputs.forEach(input => {
+    input.addEventListener('change', function() {
+        // Remove 'selected' class from all labels
+        document.querySelectorAll('.options label').forEach(label => {
+            label.classList.remove('selected');
+        });
+
+        // Check if the radio input is checked
+        if (input.checked) {
+            // Add 'selected' class to the label associated with the checked radio input
+            const label = input.parentElement;
+            label.classList.add('selected');
+        }
+    });
+})
+
+    </script>
+</body>
+</html>
